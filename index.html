@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>質性論文模板｜石頭哥工具箱</title><meta name="description" content="從研究問題到結論，依五章架構安排寫作。訪談時可直接取用邀請信、同意書與 CIMO 記錄表。">
+<style>:root{--c:#9c1c32}
+*{box-sizing:border-box;min-width:0}
+:root{--line:#dcdedb;--ink:#202522;--muted:#535d59;--wash:color-mix(in srgb,var(--c) 5%,white);--serif:Georgia,"Noto Serif TC","Songti TC","PMingLiU",serif;scroll-padding-top:24px}
+body{margin:0;color:var(--ink);font:16px/1.8 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:var(--c);text-underline-offset:.28em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #c67e0d;outline-offset:4px}
+.wrap{width:min(1120px,89%);margin:auto}
+.mast,.brand,.flex,.btn,.foot,.prompt-head,summary,.hero,.line,.quick{display:flex;align-items:center;gap:16px}
+.mast,.foot,.prompt-head,.line{justify-content:space-between}
+.mast{padding:15px 0;border-bottom:1px solid var(--line)}
+.mast a,.btn,.foot a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.mast a{color:var(--ink);font-weight:700}.mast a:hover,.foot a:hover{color:var(--c);text-decoration:underline}
+.brand{font-size:19px;letter-spacing:.06em;gap:10px}.brand svg{color:var(--c);width:38px}
+.meta,.eyebrow,.num,.figlabel{font:600 13px/1.4 Consolas,monospace;letter-spacing:.1em;color:var(--c)}
+.eyebrow{display:flex;align-items:center;gap:13px;margin-bottom:20px;font-size:14px}
+.eyebrow:before{content:"";width:30px;height:2px;background:currentColor}
+.hero{padding:clamp(34px,4.3vw,68px) 0;justify-content:space-between;gap:4%}
+.intro{flex:1}.art{width:44%;color:var(--c);position:relative;text-align:center}
+.art svg{display:block;width:100%}
+.figlabel{font-weight:400;letter-spacing:.14em;display:block;margin-top:10px}
+h1,h2,h3,p,pre,figure{margin:0}
+h1{line-height:1.24;font-size:clamp(38px,4.9vw,68px);letter-spacing:-.035em;text-wrap:balance}
+.academic h1,.academic h2{font-family:var(--serif);letter-spacing:.015em}
+h1 span{color:var(--c)}h2{font-size:clamp(24px,3vw,34px);line-height:1.36}h3{line-height:1.5;font-size:21px}
+.lead{font-size:clamp(17px,1.55vw,20px);line-height:1.85;color:var(--muted);margin:20px 0 26px;max-width:28em;text-wrap:pretty}
+.flex,.foot,.quick{flex-wrap:wrap;gap:10px 18px}
+.btn{font-weight:700;justify-content:center;gap:10px;line-height:1.45;color:white;background:var(--c);border:1px solid var(--c);min-height:48px;padding:11px 20px;border-radius:8px;transition:box-shadow .2s,transform .2s,background .2s}
+.academic .btn,.academic input{border-radius:3px}
+.btn:hover{box-shadow:0 6px 16px #0002;transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}.btn svg{width:19px;flex:none}
+.btn.alt{color:var(--c);background:#fff}.btn.alt:hover{background:var(--wash)}
+.btn.done{background:#184b39;color:white;border-color:#184b39}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--c);padding:28px 0;list-style:none;margin:0}
+.steps li{padding:0 26px;border-left:1px solid var(--line);display:flex;align-items:flex-start;gap:16px}
+.steps li:first-child{padding-left:0;border:0}.steps li:last-child{padding-right:0}
+.steps b{font:italic 34px/1.1 Georgia;color:var(--c)}
+.steps strong{display:block;margin-bottom:4px;color:var(--ink);font-size:19px}
+.steps div,.desc{color:var(--muted)}
+.block{margin:clamp(38px,5vw,72px) 0}
+.line{margin-bottom:22px;flex-wrap:wrap}
+.line .meta{margin-bottom:8px}
+.row{border-top:1px solid var(--line);padding:19px 0;display:grid;align-items:center;gap:12px;grid-template-columns:44px 1fr auto}
+.row:last-child,.fold:last-child{border-bottom:1px solid var(--line)}
+.row h3{margin-bottom:3px}.row .desc{max-width:39em}
+.row .num,.fold .num{font:italic 25px/1.3 Georgia}
+.example{padding:clamp(23px,4vw,46px);background:var(--wash);border-left:4px solid var(--c)}
+.example p{margin:12px 0;max-width:49em}
+.example .flex a,.quick a{min-height:44px;display:inline-flex;align-items:center}
+.fold{border-top:1px solid var(--line);scroll-margin-top:8px}
+summary{list-style:none;padding:22px 0;gap:22px;line-height:1.45}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:27px;color:var(--c);margin-left:auto;transition:transform .25s}
+[open]>summary::after{transform:rotate(45deg)}
+summary strong{font-size:20px}summary:hover strong,[open]>summary strong{color:var(--c)}
+summary .desc{display:block;margin-top:6px}
+.prompt{background:var(--wash);padding:20px 24px;margin:0 0 22px;border-radius:8px}
+.prompt-head{flex-wrap:wrap;gap:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.prompt a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px}
+.foot{padding:30px 0 52px;border-top:1px solid var(--line);color:var(--muted)}
+.foot .license{flex-basis:100%;font-size:14px}
+.search{background:var(--wash);border:1px solid var(--c);color:var(--ink);padding:14px 18px;width:100%;border-radius:8px}
+.quick{margin:14px 0 20px}
+.quick button,.quick a{min-height:44px;background:transparent;border:1px solid var(--line);padding:7px 14px;color:var(--c);text-decoration:none;border-radius:7px}
+.quick button:hover,.quick a:hover{border-color:var(--c)}
+dialog{width:min(580px,90%);border:0;padding:28px;border-radius:12px}
+dialog::backdrop{background:#101414aa}textarea{width:100%;height:36vh;margin:15px 0;font:inherit}
+video,img{max-width:100%;display:block}
+@media(max-width:900px){.steps li{padding:0 14px;gap:10px}.steps b{font-size:25px}.hero{gap:2%}.art{width:40%}}
+@media(max-width:740px){
+.wrap{width:89.5%}.mast{padding:8px 0}.mast a{font-size:15px}.mast .brand{font-size:17px}.brand svg{width:32px}
+.hero{display:block;padding:32px 0 20px}.eyebrow{margin-bottom:14px;font-size:13px}.art{width:min(95%,340px);margin:18px auto 0}.academic .art{width:min(69%,260px)}.figlabel{font-size:11px;margin-top:2px}
+.lead{margin:13px 0 19px;line-height:1.7}.flex,.quick{gap:9px}.btn{padding:10px 14px}
+.steps{display:block;padding:8px 0}.steps li{padding:14px 0;border:0;gap:16px}.steps strong{font-size:18px;margin:0}.steps b{min-width:32px}.steps li+li{border-top:1px solid var(--line)}
+.row{grid-template-columns:28px 1fr}.row .btn{grid-column:2;justify-self:start}
+summary{align-items:baseline;gap:12px;padding:17px 0}summary strong{font-size:18px}summary .num{font-size:21px}
+.prompt{padding:16px}.prompt-head strong{width:100%}.foot{gap:6px 14px}.foot .license{margin-top:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+[open]>.prompt,.appear{animation:show .32s ease-out}
+@keyframes show{from{opacity:0;transform:translateY(7px)}}
+.moving{transition:transform .5s cubic-bezier(.22,1,.36,1);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.moving .float{animation:drift 4.5s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(-10px)}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.steps b,.num{flex:none;white-space:nowrap}.steps div{flex:1}.studio h1{font-family:"Microsoft JhengHei",system-ui,sans-serif}
+@media(max-width:740px){.row{grid-template-columns:34px 1fr}}
+.backtop:not([hidden]){display:grid;place-items:center;position:fixed;bottom:20px;right:12px;border-radius:50%;background:var(--c);color:white;width:44px;height:44px;font-size:22px;text-decoration:none;box-shadow:0 3px 12px #0002;z-index:3}
+@media(max-width:740px){.backtop:not([hidden]){bottom:8px;right:6px}}
+
+@media(prefers-reduced-motion:no-preference){
+ .trail{stroke-dasharray:650;animation:trace 1.65s cubic-bezier(.3,.65,.4,1) both}
+ .moving:hover .trail{animation:retrace 1.25s ease-out}
+ @keyframes trace{from{stroke-dashoffset:650}}
+ @keyframes retrace{from{stroke-dashoffset:650}}
+ .typing{animation:typing 1.9s ease-in-out 2}
+ .typing:nth-last-child(2){animation-delay:.18s}
+ .typing:last-child{animation-delay:.36s}
+ @keyframes typing{0%,60%,100%{opacity:1}30%{opacity:.27;transform:translateY(-6px)}}
+}
+
+.fold:target>summary{background:var(--wash)}
+.prompt pre{max-height:52vh;overflow:auto;scrollbar-color:var(--c) var(--wash);padding-right:8px}
+#guide .desc{max-width:44em}
+@media(max-width:740px){.row>a,.row>button{grid-column:2;justify-self:start}
+ .intro h1{font-size:clamp(30px,9.6vw,40px)}
+ .prompt pre{max-height:46vh}
+}
+</style></head>
+<body class="academic" id="top"><div class="wrap">
+<nav class="mast"><a class="brand" href="https://whocare-lab.github.io/animation-lab/toolbox/"><svg viewBox="0 0 48 42" fill="currentColor" aria-hidden="true"><path d="M4 32Q7 22 21 24T44 31Q49 42 21 40T4 32M5 19Q-1 9 16 9T33 18Q32 23 17 22T5 19M20 5Q22 -3 35 2T39 10Z"/></svg>石頭哥工具箱</a><a href="https://github.com/whocare-lab/dba-thesis-template">GitHub ↗</a></nav>
+<main><header class="hero"><div class="intro"><div class="eyebrow">論文　/　DBA　·　質性個案研究</div><h1>質性論文模板</h1>
+<p class="lead">從研究問題到結論，依五章架構安排寫作。訪談時可直接取用邀請信、同意書與 CIMO 記錄表。</p><div class="flex"><a class="btn " href="https://codeload.github.com/whocare-lab/dba-thesis-template/zip/refs/heads/main">下載模板 ZIP <span aria-hidden="true">↗</span></a><a class="btn alt" href="#guide">選擇章節 <span aria-hidden="true">↓</span></a></div></div>
+<div class="art"><svg viewBox="0 0 500 350" fill="none" stroke="currentColor" aria-hidden="true">
+    <defs><pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(34)"><path d="M1 0V4" opacity=".65"/></pattern></defs>
+    <circle cx="250" cy="172" r="143" stroke-dasharray="2 5" opacity=".6"/>
+    <path d="M34 175H466M250 7V340" opacity=".28"/>
+    <path d="M24 175h12m-6-6v12m434-6h12m-6-6v12" />
+    <path d="M90 115 L250 33 410 115Z" fill="white" stroke-width="2"/><path d="M112 108L250 40 388 108Z" fill="url(#etch)"/><path d="M139 103L250 47 361 103Z" fill="white"/><path d="M269.00 89.00l8.00 -0.00"/><path d="M268.68 85.51l7.86 -1.47"/><path d="M267.72 82.14l7.46 -2.89"/><path d="M266.15 79.00l6.80 -4.21"/><path d="M264.04 76.20l5.91 -5.39"/><path d="M261.45 73.84l4.82 -6.38"/><path d="M258.47 71.99l3.57 -7.16"/><path d="M255.20 70.73l2.19 -7.69"/><path d="M251.75 70.08l0.74 -7.97"/><path d="M248.25 70.08l-0.74 -7.97"/><path d="M244.80 70.73l-2.19 -7.69"/><path d="M241.53 71.99l-3.57 -7.16"/><path d="M238.55 73.84l-4.82 -6.38"/><path d="M235.96 76.20l-5.91 -5.39"/><path d="M233.85 79.00l-6.80 -4.21"/><path d="M232.28 82.14l-7.46 -2.89"/><path d="M231.32 85.51l-7.86 -1.47"/><path d="M231.00 89.00l-8.00 -0.00"/><circle cx="250" cy="89" r="14" fill="currentColor"/><path d="M90 120H410M103 133H397M103 270H397M92 284H408M79 298H421" stroke-width="4"/><path d="M103 126H397M92 278H408M79 292H421" stroke-width="5" stroke-dasharray="1 3"/><g transform="translate(134 0)"><path d="M-15 151H15L17 254H-17Z" fill="white"/><path d="M-22 140Q-22 152 -13 152H13Q22 152 22 140Z M-19 260H19V265H-19Z" fill="currentColor"/><path d="M-20 155H20M-20 256H20" stroke-width="2"/><path d="M-12 156L-14.4 254" stroke-width="1"/><path d="M-9 156L-10.8 254" stroke-width="1"/><path d="M-6 156L-7.2 254" stroke-width="1"/><path d="M-3 156L-3.6 254" stroke-width="1"/><path d="M0 156L0.0 254" stroke-width="1"/><path d="M3 156L3.6 254" stroke-width="1"/><path d="M6 156L7.2 254" stroke-width="2.4"/><path d="M9 156L10.8 254" stroke-width="2.4"/><path d="M12 156L14.4 254" stroke-width="2.4"/></g><g transform="translate(192 0)"><path d="M-15 151H15L17 254H-17Z" fill="white"/><path d="M-22 140Q-22 152 -13 152H13Q22 152 22 140Z M-19 260H19V265H-19Z" fill="currentColor"/><path d="M-20 155H20M-20 256H20" stroke-width="2"/><path d="M-12 156L-14.4 254" stroke-width="1"/><path d="M-9 156L-10.8 254" stroke-width="1"/><path d="M-6 156L-7.2 254" stroke-width="1"/><path d="M-3 156L-3.6 254" stroke-width="1"/><path d="M0 156L0.0 254" stroke-width="1"/><path d="M3 156L3.6 254" stroke-width="1"/><path d="M6 156L7.2 254" stroke-width="2.4"/><path d="M9 156L10.8 254" stroke-width="2.4"/><path d="M12 156L14.4 254" stroke-width="2.4"/></g><g transform="translate(250 0)"><path d="M-15 151H15L17 254H-17Z" fill="white"/><path d="M-22 140Q-22 152 -13 152H13Q22 152 22 140Z M-19 260H19V265H-19Z" fill="currentColor"/><path d="M-20 155H20M-20 256H20" stroke-width="2"/><path d="M-12 156L-14.4 254" stroke-width="1"/><path d="M-9 156L-10.8 254" stroke-width="1"/><path d="M-6 156L-7.2 254" stroke-width="1"/><path d="M-3 156L-3.6 254" stroke-width="1"/><path d="M0 156L0.0 254" stroke-width="1"/><path d="M3 156L3.6 254" stroke-width="1"/><path d="M6 156L7.2 254" stroke-width="2.4"/><path d="M9 156L10.8 254" stroke-width="2.4"/><path d="M12 156L14.4 254" stroke-width="2.4"/></g><g transform="translate(308 0)"><path d="M-15 151H15L17 254H-17Z" fill="white"/><path d="M-22 140Q-22 152 -13 152H13Q22 152 22 140Z M-19 260H19V265H-19Z" fill="currentColor"/><path d="M-20 155H20M-20 256H20" stroke-width="2"/><path d="M-12 156L-14.4 254" stroke-width="1"/><path d="M-9 156L-10.8 254" stroke-width="1"/><path d="M-6 156L-7.2 254" stroke-width="1"/><path d="M-3 156L-3.6 254" stroke-width="1"/><path d="M0 156L0.0 254" stroke-width="1"/><path d="M3 156L3.6 254" stroke-width="1"/><path d="M6 156L7.2 254" stroke-width="2.4"/><path d="M9 156L10.8 254" stroke-width="2.4"/><path d="M12 156L14.4 254" stroke-width="2.4"/></g><g transform="translate(366 0)"><path d="M-15 151H15L17 254H-17Z" fill="white"/><path d="M-22 140Q-22 152 -13 152H13Q22 152 22 140Z M-19 260H19V265H-19Z" fill="currentColor"/><path d="M-20 155H20M-20 256H20" stroke-width="2"/><path d="M-12 156L-14.4 254" stroke-width="1"/><path d="M-9 156L-10.8 254" stroke-width="1"/><path d="M-6 156L-7.2 254" stroke-width="1"/><path d="M-3 156L-3.6 254" stroke-width="1"/><path d="M0 156L0.0 254" stroke-width="1"/><path d="M3 156L3.6 254" stroke-width="1"/><path d="M6 156L7.2 254" stroke-width="2.4"/><path d="M9 156L10.8 254" stroke-width="2.4"/><path d="M12 156L14.4 254" stroke-width="2.4"/></g></svg><span class="figlabel">FIG. 04 &nbsp; / &nbsp; CASE STUDY</span></div></header>
+<ol class="steps"><li><b>01</b><div><strong>準備個案</strong>下載並解壓縮，將個案公司、產業等欄位換成研究資料。</div></li><li><b>02</b><div><strong>建立總綱</strong>寫下主問題、子問題與核心理論框架。</div></li><li><b>03</b><div><strong>逐章撰寫</strong>依操作手冊整理文獻、訪談證據和研究發現。</div></li></ol>
+<section id="guide" class="block"><div class="line"><div><div class="meta">章節導覽　/　CHAPTERS</div><h2>從總綱走到第五章</h2></div></div><div class="quick"><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/00_overall_review/README.md">論文總綱 ↗</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/_index.md">進度儀表板 ↗</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/shared/dba-thesis-manual.md">操作手冊 ↗</a><a href="#interviews">訪談文件 ↓</a><a href="#protocol">寫作協定 ↓</a></div><details id="step1" class="fold" ><summary><span class="num">01</span><span><strong>緒論</strong><span class="desc">從研究背景提出主問題與子問題，界定研究範圍。</span></span></summary><div class="quick"><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch1_introduction/draft.md">本章草稿 ↗</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch1_introduction/README.md">章節說明 ↗</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch1_introduction/ch1_skeleton.md">章節架構 ↗</a></div></details>
+<details id="step2" class="fold" ><summary><span class="num">02</span><span><strong>文獻探討</strong><span class="desc">逐篇整理文獻，再以矩陣比較理論變數與研究情境。</span></span></summary><div class="quick"><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch2_literature/draft.md">本章草稿 ↗</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch2_literature/README.md">章節說明 ↗</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch2_literature/ch2_skeleton.md">章節架構 ↗</a><a href="#protocol">文獻蒸餾與縱橫分析 ↓</a></div></details>
+<details id="step3" class="fold" ><summary><span class="num">03</span><span><strong>研究方法</strong><span class="desc">把理論變數轉為可觀察指標，規劃個案研究與訪談。</span></span></summary><div class="quick"><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch3_methodology/draft.md">本章草稿 ↗</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch3_methodology/README.md">章節說明 ↗</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch3_methodology/ch3_skeleton.md">章節架構 ↗</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch3_methodology/case_protocol.md">個案研究協議書 ↗</a><a href="#interviews">訪談文件 ↓</a></div></details>
+<details id="step4" class="fold" ><summary><span class="num">04</span><span><strong>個案分析</strong><span class="desc">先排事件時間軸，再將訪談內容編碼，對照文獻提出命題。</span></span></summary><div class="quick"><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch4_case_study/draft.md">本章草稿 ↗</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch4_case_study/README.md">章節說明 ↗</a><a data-jump href="#step8">CIMO 訪談記錄表</a></div></details>
+<details id="step5" class="fold" ><summary><span class="num">05</span><span><strong>結論與建議</strong><span class="desc">整理理論貢獻、實務意涵、研究限制與未來研究建議。</span></span></summary><div class="quick"><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch5_conclusion/draft.md">本章草稿 ↗</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/shared/dba-thesis-manual.md">論文操作手冊 ↗</a></div></details>
+</section><section id="interviews" class="block"><div class="line"><div><div class="meta">五份文件　/　INTERVIEWS</div><h2>訪談前後要準備哪些文件？</h2></div></div><details id="step6" class="fold" ><summary><span class="num">06</span><span><strong>訪談邀請信</strong><span class="desc">約訪前一至兩週</span></span></summary><div class="prompt"><div class="prompt-head"><strong>訪談邀請信</strong><button aria-live="polite" class="btn " data-copy="file6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製完整模板</button></div><pre id="file6"># 訪談邀請信
+
+---
+
+**主旨：邀請參與 [學校系所] 博士論文研究訪談**
+
+---
+
+[受訪者姓名] 鈞鑒：
+
+您好，我是 [學校系所] 博士班研究生 [你的姓名]，目前正進行博士論文研究，題目為「[論文標題]」。
+
+本研究旨在探討 [簡述研究主題與目的，2-3 句]。
+
+誠摯邀請您參與本研究的一對一深度訪談，分享您的觀察與經驗。您的實務洞見將對本研究有不可替代的價值。
+
+**訪談資訊**
+- **預估時間**：60-90 分鐘（可依據您的行程安排調整）
+- **進行方式**：面談或視訊會議（依您方便）
+- **預計期間**：[YYYY 年 M 月至 M 月]
+
+**學術倫理承諾**
+1. 您的個人身份與具體職稱將於論文中**完全匿名化處理**
+2. 訪談內容僅用於**學術研究目的**，絕不用於商業用途
+3. 訪談將全程錄音，事後提供逐字稿供您**確認與修正**
+4. 您有權在訪談過程中**隨時中止**，或要求刪除特定發言內容
+5. 研究完成後，將提供**摘要報告**供您參考
+
+若蒙惠允，敬請回覆您方便的時段，我將配合您的行程安排。
+
+如有任何疑問，歡迎隨時聯繫。
+
+順頌 時祺
+
+---
+
+**[你的姓名]**
+[學校系所] 博士班研究生
+Email：[學術信箱]
+電話：[聯絡電話]
+
+指導教授：[教授姓名]
+
+---
+
+*本訪談為純學術研究，非商業委託或顧問服務。*</pre><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch3_methodology/invitation_letter.md">查看原文 ↗</a></div></details>
+<details id="step7" class="fold" ><summary><span class="num">07</span><span><strong>訪談同意書</strong><span class="desc">訪談當天簽署</span></span></summary><div class="prompt"><div class="prompt-head"><strong>訪談同意書</strong><button aria-live="polite" class="btn " data-copy="file7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製完整模板</button></div><pre id="file7"># 訪談同意書（Informed Consent Form）
+
+---
+
+**研究計畫名稱**：[論文標題]
+
+**研究單位**：[學校系所名稱]
+
+---
+
+## 一、研究目的
+
+[簡述研究目的，2-3 句]
+
+---
+
+## 二、受訪者權利（請逐項確認）
+
+作為本研究之受訪者，您擁有以下權利：
+
+| | 權利項目 | 說明 |
+|---|---------|------|
+| ☐ | **自願參與** | 參與本研究完全出於自願，無任何強制或利益交換 |
+| ☐ | **隨時中止** | 訪談過程中，您有權隨時中止，不需提供任何理由 |
+| ☐ | **拒絕回答** | 任何問題若您不願回答，可直接跳過，不需解釋 |
+| ☐ | **內容刪除** | 訪談結束後 30 天內，您有權要求刪除特定發言或整份訪談資料 |
+| ☐ | **匿名處理** | 您的姓名、職稱、及其他可識別資訊將於論文中完全匿名化（以代號呈現） |
+| ☐ | **逐字稿確認** | 訪談錄音轉錄為逐字稿後，將提供您確認與修正，確認後方納入分析 |
+| ☐ | **發表前審閱** | 論文中直接引用您發言的段落，將於投稿前提供您審閱 |
+| ☐ | **資料撤回** | 若您事後決定退出研究，已蒐集的資料將全數銷毀，不納入分析 |
+
+---
+
+## 三、研究者義務
+
+本人（研究者）承諾：
+
+1. **錄音資料**：加密儲存於個人電腦，不存放於公有雲端空間。研究完成後三年內銷毀。
+2. **逐字稿**：去識別化處理後方進行分析。原始逐字稿僅研究者本人可存取。
+3. **使用範圍**：僅用於本博士論文及相關學術發表。絕不用於商業顧問或營利目的。
+4. **資料共享**：匿名化後的分析資料，可能依學術慣例在發表時提供給期刊審查人。
+5. **利益揭露**：研究者與個案公司無任何雇傭、顧問、或商業合作關係。[請依實際情況修改]
+
+---
+
+## 四、簽署欄
+
+本人已閱讀並理解上述內容，同意參與本研究訪談。
+
+| | |
+|---|---|
+| **受訪者簽名** | ________________________ |
+| **日期** | ________ 年 ________ 月 ________ 日 |
+| **聯絡方式**（選填） | ________________________ |
+| | |
+| **研究者簽名** | ________________________ |
+| **日期** | ________ 年 ________ 月 ________ 日 |
+
+---
+
+## 五、聯絡資訊
+
+若對本研究有任何疑問或疑慮，請聯繫：
+
+**研究者**：[你的姓名]
+[學校系所]
+Email：[你的學術信箱]
+
+**指導教授**：[教授姓名]
+[學校系所]
+Email：[教授信箱]
+
+---
+
+*本同意書一式兩份，受訪者與研究者各執一份。*</pre><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch3_methodology/interview_consent.md">查看原文 ↗</a></div></details>
+<details id="step8" class="fold" ><summary><span class="num">08</span><span><strong>訪談記錄表</strong><span class="desc">訪談中記錄原話與 CIMO 編碼</span></span></summary><div class="prompt"><div class="prompt-head"><strong>訪談記錄表</strong><button aria-live="polite" class="btn " data-copy="file8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製完整模板</button></div><pre id="file8"># 訪談記錄表（Interview Template）
+
+---
+
+## 訪談基本資訊
+
+| | |
+|---|---|
+| **受訪者代號** | R____（例：R01） |
+| **訪談日期** | ________ 年 ________ 月 ________ 日 |
+| **訪談時間** | ____：____ ～ ____：____（共 ____ 分鐘） |
+| **訪談地點** | ☐ 面談（地點：________） ☐ 視訊（平台：________） |
+| **錄音檔編號** | ________ |
+| **受訪者背景** | |
+| 產業年資 | ________ 年（其中 [個案公司] 服務 ________ 年） |
+| 職務類別 | ☐ 高階主管 ☐ 技術研發 ☐ 廠務/製造 ☐ 策略規劃 ☐ 其他：________ |
+| 任職期間 | ________ 年 ～ ________ 年 |
+| **訪談者** | [研究者姓名] |
+| **訪談情境備註** | （非語言訊息、現場氛圍、受訪者狀態觀察） |
+
+---
+
+## 訪談問題 × CIMO 對照表
+
+&gt; **使用說明**：
+&gt; - 每題回答後，在「CIMO」欄圈選對應維度（可複選）
+&gt; - 在「編碼標籤」欄填入對應標籤
+&gt; - 在「關鍵引述」欄記錄受訪者原話（逐字，不做摘要）
+&gt; - 時間僅供參考，依受訪者節奏彈性調整
+
+---
+
+### 開場（建立時間感）｜約 5 分鐘
+
+| # | 問題 | CIMO | 編碼標籤 | 關鍵引述 / 筆記 |
+|---|------|------|---------|----------------|
+| 1 | 「請用一條線描述 [個案公司] 從 [起始年] 到 [結束年] 的成長軌跡——是平穩的、還是有幾個明顯的跳躍？」 | C I M O | | |
+| 2 | 「如果只能選一個『轉捩點』，你會選哪一年、發生了什麼事？」 | C I M O | | |
+
+---
+
+### 第一階段｜約 20 分鐘
+
+| # | 問題 | CIMO | 編碼標籤 | 關鍵引述 / 筆記 |
+|---|------|------|---------|----------------|
+| 3 | 「在 [主要客戶/市場] 仍是主要收入來源的時期，公司是否已經在為『以後可能不再做這個』做準備？當時有沒有跡象？」 | C I M O | | |
+| 4 | 「[關鍵布局事件] 除了服務既有客戶之外，是否也累積了其他能力？」 | C I M O | | |
+| 5 | 「當時的資源或人力，有沒有『可以做別的東西』的彈性？這個彈性是刻意保留的嗎？」 | C I M O | | |
+
+---
+
+### 第二階段（衝擊與選擇）｜約 25 分鐘
+
+| # | 問題 | CIMO | 編碼標籤 | 關鍵引述 / 筆記 |
+|---|------|------|---------|----------------|
+| 6 | 「[關鍵轉折事件] 之後，公司內部有沒有討論過『我們要不要跟領導廠商做一樣的事』？最後為什麼沒有？」 | C I M O | | |
+| 7 | 「[新路徑] 在當時是市場主流嗎？選擇這條路時，市場規模和競爭情況如何？」 | C I M O | | |
+| 8 | 「誰是這個決策的主要推動者？當時有沒有人反對？反對理由是什麼？」 | C I M O | | |
+
+---
+
+### 第三階段（新局）｜約 20 分鐘
+
+| # | 問題 | CIMO | 編碼標籤 | 關鍵引述 / 筆記 |
+|---|------|------|---------|----------------|
+| 9 | 「[重大資產重組事件] 跟 [新路徑] 的資源配置有什麼關係？」 | C I M O | | |
+| 10 | 「如果用三個詞形容轉型後的 [個案公司]，跟轉型前的三個詞，最大的差別是什麼？」 | C I M O | | |
+
+---
+
+### 反思（給受訪者空間）｜約 10 分鐘
+
+| # | 問題 | CIMO | 編碼標籤 | 關鍵引述 / 筆記 |
+|---|------|------|---------|----------------|
+| 11 | 「回頭看，你認為 [個案公司] 能轉型成功，最關鍵的一個『事前已經存在的條件』是什麼？」 | C I M O | | |
+| 12 | 「如果其他同業想複製你們的轉型，你會告訴他們『你們必須先確認自己有什麼』？」 | C I M O | | |
+
+---
+
+## 編碼標籤速查表（自行定義）
+
+&gt; 根據你的 `operationalization.md` 定義，填入你的理論變數對應標籤。
+
+| 標籤 | 對應變數 | 使用方法 |
+|------|---------|---------|
+| `[VAR1-]` | [變數一] | [編碼提示] |
+| `[VAR2-]` | [變數二] | [編碼提示] |
+| `[VAR3-]` | [變數三] | [編碼提示] |
+| `[VAR4-]` | [變數四] | [編碼提示] |
+
+---
+
+## 訪談後檢核（離開現場前完成）
+
+| | 檢核項目 |
+|---|---------|
+| ☐ | 錄音檔已儲存、檔案可正常播放 |
+| ☐ | 同意書雙方已簽署、各留一份 |
+| ☐ | 受訪者聯絡方式已記錄（供後續逐字稿確認） |
+| ☐ | 現場觀察筆記已補充（非語言訊息、情緒反應、出示的文件） |
+| ☐ | 下次訪談時間已約定（如適用） |
+
+---
+
+## 訪談後 24 小時內待辦
+
+| | 項目 |
+|---|------|
+| ☐ | 寄出感謝信 |
+| ☐ | 錄音檔備份至加密硬碟 |
+| ☐ | 逐字稿轉錄 |
+| ☐ | 更新研究記錄 |
+
+---
+
+*本模板需搭配 `operationalization.md` 的編碼標籤定義使用。*</pre><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch4_case_study/interviews/interview_template.md">查看原文 ↗</a></div></details>
+<details id="step9" class="fold" ><summary><span class="num">09</span><span><strong>訪談後感謝信</strong><span class="desc">訪談後 24 小時內</span></span></summary><div class="prompt"><div class="prompt-head"><strong>訪談後感謝信</strong><button aria-live="polite" class="btn " data-copy="file9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製完整模板</button></div><pre id="file9"># 訪談感謝信模板
+
+&gt; **使用方式**：每次訪談後 24 小時內，複製此模板 → 填入 `[ ]` 欄位 → 寄出。
+&gt; **存放**：寄出後，將填好的信件存為 `thankyou_R01.md`（R01 為受訪者代號）。
+
+---
+
+**主旨：感謝您接受訪談——[學校名稱] 博士論文研究**
+
+---
+
+[受訪者稱謂] 您好：
+
+感謝您於 [YYYY] 年 [MM] 月 [DD] 日撥出 [XX] 分鐘接受我的深度訪談。
+
+這次訪談中，您分享的 **[具體內容，例如：「關於 XX 決策過程中的內部辯論」]** 對我的研究極具價值，幫助我釐清了 **[理論連結，例如：「邊陲路徑選擇的決策邏輯」]** 。您的實務經驗讓我的個案敘事更加立體。
+
+**後續流程預告**：
+- 我將於一週內（預計 [YYYY-MM-DD] 前）完成訪談逐字稿，並寄給您確認。
+- 若您在閱讀逐字稿時有任何補充或修正，請隨時與我聯繫。
+- 研究完成後，我會提供一份摘要報告，與您分享初步發現。
+
+再次感謝您的寶貴時間與信任。
+
+---
+
+[你的姓名]
+[學校系所] 博士班研究生
+Email：[學術信箱]
+
+[YYYY] 年 [MM] 月 [DD] 日
+
+---
+
+## 填寫指引
+
+| 欄位 | 怎麼填 |
+|------|--------|
+| [受訪者稱謂] | 「王總經理」「陳副總」— 以訪談中的稱呼為準 |
+| [具體內容] | 訪談中**最觸動你的一句話或一段分享**。不要泛泛 |
+| [理論連結] | 對照你的研究框架中對應的理論變數 |
+
+## 不要做的事
+
+- ❌ 「您的智慧讓我受益良多」——太空泛
+- ❌ 「這次訪談非常成功」——這是你的感受，不是對受訪者的尊重
+- ❌ 不提任何具體內容——這會讓受訪者覺得他的時間沒有被認真對待</pre><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch3_methodology/thankyou_letter_template.md">查看原文 ↗</a></div></details>
+<details id="step10" class="fold" ><summary><span class="num">10</span><span><strong>逐字稿確認信</strong><span class="desc">訪談後一週</span></span></summary><div class="prompt"><div class="prompt-head"><strong>逐字稿確認信</strong><button aria-live="polite" class="btn " data-copy="file10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製完整模板</button></div><pre id="file10"># 逐字稿確認信模板
+
+&gt; **使用方式**：訪談後一週內，完成逐字稿後寄出。填入 `[ ]` 欄位即可。
+&gt; **法律意義**：口試委員質疑「受訪者知情嗎」時的書面證據。
+
+---
+
+**主旨：訪談逐字稿確認——[學校名稱] 博士論文研究（訪談日期：[YYYY-MM-DD]）**
+
+---
+
+[受訪者稱謂] 您好：
+
+再次感謝您於 [YYYY] 年 [MM] 月 [DD] 日接受我的深度訪談。我已將訪談內容整理為逐字稿，現寄給您確認。
+
+**附件說明**
+- 檔案名稱：`transcript_[R01]_[YYYYMMDD].pdf`
+- 總字數：約 [X,XXX] 字
+- 預計引用：約 [XX] 段（已在逐字稿中以底線標註）
+
+**確認請求**
+請您撥冗閱讀，並確認以下事項：
+1. 引述內容是否準確反映您的原意？
+2. 您的身份代號「[代號]」是否可接受？（若需調整請告知）
+3. 是否有任何段落需要刪除、修改或補充？
+
+**如何標註修改**
+請直接在 PDF 上標註，或使用以下格式回覆：
+
+| 動作 | 標註方式 | 範例 |
+|------|---------|------|
+| 刪除 | `【刪】` | 「那段文字【刪】」 |
+| 修改 | `【改：修正後文字】` | 「那段文字【改：新版本】」 |
+| 補充 | `【補：補充內容】` | 「【補：當時還有另一個考量...】」 |
+| 代號調整 | `【代號：新建議】` | 「【代號：技術副總】」 |
+
+**同意聲明**
+若您在 [YYYY] 年 [MM] 月 [DD] 日前（約 14 天）無回覆修正，我將視為您同意本研究在論文中使用這些引述，並依據訪談協議書的匿名化與保密條款處理。
+
+**後續說明**
+您的引述將主要出現於本論文第四章「個案分析與發現」。研究完成後，我會提供一份摘要報告與您分享。
+
+若您有任何問題，歡迎隨時與我聯繫。
+
+敬祝 順心
+
+---
+
+[你的姓名]
+[學校系所] 博士班研究生
+Email：[學術信箱]
+
+[YYYY] 年 [MM] 月 [DD] 日
+
+---
+
+## 實務備註（給研究者）
+
+### 附整份逐字稿還是只附引述摘要？
+
+| 方案 | 優點 | 缺點 | 適用對象 |
+|------|------|------|---------|
+| 整份逐字稿 | 完全透明 | 字多，可能沒耐心看完 | 關係近、時間充裕 |
+| 引述摘要表 | 高效 | 看不到完整脈絡 | 高階主管、時間有限 |
+
+**建議**：寄整份逐字稿，但信中說明「預計引用的段落已用底線標註，若時間有限可優先確認」。
+
+### 受訪者要求刪除關鍵段落？
+- 尊重決定（協議書賦予的權利）
+- 可禮貌詢問：「是否可以用更概括的方式呈現？」
+- 若堅持刪除 → 找其他資料來源補強同一論點
+
+### 保存期限
+- 逐字稿、確認信、回覆：至少保存到口試後三年
+- 錄音檔：口試後可銷毀，建議保留到畢業後一年
+
+---
+
+## 完整訪談文件流程
+
+```
+訪談前    ：invitation_letter.md         → 聯絡受訪者
+訪談當天  ：interview_consent.md（簽署） → 學術倫理
+訪談中    ：interview_template.md        → 記錄回答
+訪談後 24h：thankyou_letter_template.md  → 感謝 + 預告逐字稿
+訪談後 1 週：本文件                      → 寄逐字稿供確認 ✉️
+訪談後 2-3 週：受訪者回覆修正           → 更新逐字稿
+訪談後 1 月  ：CIMO 編碼                → 對照 timeline_draft.md
+```</pre><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/ch3_methodology/transcript_confirmation_template.md">查看原文 ↗</a></div></details>
+</section><section id="protocol" class="block"><div class="line"><div><div class="meta">原文　/　PROTOCOLS</div><h2>三份 AI 輔助寫作協定</h2></div></div><details id="step11" class="fold" ><summary><span class="num">11</span><span><strong>文獻蒸餾</strong><span class="desc">整理單篇文獻，留下引文頁碼、批判與研究關聯。</span></span></summary><div class="prompt"><div class="prompt-head"><strong>文獻蒸餾</strong><button aria-live="polite" class="btn " data-copy="file11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製完整協定</button></div><pre id="file11"># 文獻蒸餾協定（Distill Paper Protocol）
+
+&gt; 適用場景：將單篇學術文獻拆解為可重複使用的「蒸餾卡」，供 CH2 文獻探討與縱橫分析使用。
+
+## 輸入
+1. 目標文獻的 PDF 或全文
+2. `00_overall_review/` 中與本文獻相關的理論段落
+3. `shared/glossary.md` → 確認術語對應
+
+## 輸出格式（蒸餾卡）
+
+```markdown
+## 文獻：作者（年份）
+- **研究問題**：
+- **理論基礎**：
+- **方法**：
+- **核心發現**：
+- **與本研究的關係**：
+- **可引用的論點（直接摘句 + 頁碼）**：
+- **批判或缺口**：
+```
+
+## CIMO 拆解選項（適用於實證文獻）
+```
+- C-Context（情境）：研究場域
+- I-Intervention（干預）：策略行動
+- M-Mechanism（機制）：因果邏輯
+- O-Outcome（結果）：觀察到的效應
+```
+
+## 輸出規範
+- 每張蒸餾卡 300-500 字
+- 必須包含「與本研究的關係」欄位
+- 引用句必須標註頁碼
+- 批判欄位必須指出：這篇文獻「沒有回答什麼」或「在什麼情境下不適用」
+- 檔案命名：`作者年份_關鍵詞.md`
+
+## 禁止事項
+- 只做摘要，不做評論（必須有批判欄位）
+- 忽略「與本研究的關係」（這是篩選文獻的標準）</pre><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/shared/prompt_templates/distill_paper.md">查看原文 ↗</a></div></details>
+<details id="step12" class="fold" ><summary><span class="num">12</span><span><strong>縱橫分析</strong><span class="desc">匯集蒸餾卡，建立「理論變數 × 文獻來源」矩陣。</span></span></summary><div class="prompt"><div class="prompt-head"><strong>縱橫分析</strong><button aria-live="polite" class="btn " data-copy="file12"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製完整協定</button></div><pre id="file12"># 縱橫分析協定（Cross Analysis Protocol）
+
+&gt; 適用場景：將 CH2 所有蒸餾卡整合為「理論變數 × 文獻來源」的矩陣，識別文獻缺口。
+
+## 輸入
+1. 所有蒸餾卡
+2. `00_overall_review/` 的核心變數定義
+3. `shared/glossary.md` → 確認變數名稱一致性
+
+## 輸出格式（縱橫矩陣）
+
+| 文獻 | 變數A | 變數B | 變數C | 方法 | 情境 | 與本研究的對應 |
+|------|-------|-------|-------|------|------|-------------|
+
+## 輸出後分析
+矩陣完成後，必須附 500 字「缺口分析」：
+1. 哪些交叉區域是文獻空白？（即沒有人同時談 A 與 B）
+2. 哪些文獻的方法可以借鏡？
+3. 哪些情境與你的個案最相似？
+
+## 缺口矩陣範例
+
+| | 理論 A | 理論 B | 理論 C |
+|---|---|---|---|
+| 先進國家企業 | ✅ 大量研究 | ✅ | ⚠️ 少數 |
+| 後進國家企業 | ⚠️ 部分研究 | ❌ **缺口** | ❌ **缺口** |
+| [你的產業] | ❌ **缺口** | ❌ **缺口** | ❌ **缺口** |
+
+&gt; 🎯 這個矩陣就是你 CH2 的核心貢獻——證明「這裡有一個值得做的研究缺口」。
+
+## 禁止事項
+- 只做整理，不做分析（必須有缺口分析）
+- 忽略「與本研究的對應」欄位</pre><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/shared/prompt_templates/cross_analysis.md">查看原文 ↗</a></div></details>
+<details id="step13" class="fold" ><summary><span class="num">13</span><span><strong>論文章節擴寫</strong><span class="desc">以總綱、章節筆記、術語表和引用庫為依據，擴寫指定小節。</span></span></summary><div class="prompt"><div class="prompt-head"><strong>論文章節擴寫</strong><button aria-live="polite" class="btn " data-copy="file13"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/></svg>複製完整協定</button></div><pre id="file13"># 論文章節擴寫協定（Expand Section Protocol）
+
+&gt; 適用場景：將 overall_review 中的某一節摘要，擴寫為 1,500-2,000 字的學術段落。
+
+## 輸入（每次執行前必須讀取）
+1. `00_overall_review/` → 找到本章節的定位段落與核心論點
+2. 目標章節的 `notes.md` → 找到擴寫優先順序
+3. 上一章的 `draft.md` 結尾段 → 取得邏輯銜接點
+4. `shared/glossary.md` → 確認術語使用一致性
+5. `shared/references_master.bib` → 引用必須來自本庫
+
+## 輸出規範
+- 字數：1,500-2,000 繁體中文
+- 段落結構：
+  - 開門句：本節要回答什麼問題（1 句）
+  - 主體：3-4 個論證段落，每段有主題句 + 證據/文獻支持
+  - 銜接句：與下一節的邏輯橋接
+- 引用：至少嵌入 2-3 個文獻（APA 格式），必須來自 `references_master.bib`
+- 結尾句：須明確包含「本節論點與 overall_review 的對應關係」
+- 語調：學術嚴謹。禁止行銷口吻、禁止第一人稱主觀判斷（「我認為」「我們覺得」）
+
+## 禁止事項
+- 不得引入 `overall_review` 中未定義的理論變數
+- 不得憑空創造文獻引用
+- 不得改變已確立的術語定義
+- 不得偏離本章在 `overall_review` 中的定位
+
+## 輸出後檢查
+- [ ] 字數是否在 1,500-2,000 範圍內？
+- [ ] 是否至少引用 2-3 個文獻？
+- [ ] 結尾句是否回應 overall_review？
+- [ ] 是否使用 glossary 中的標準術語？</pre><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/shared/prompt_templates/expand_section.md">查看原文 ↗</a></div></details>
+</section><section class="block example"><h2>範例　從訪談原話到研究命題</h2><p>訪談記錄表把每個問題對應到 CIMO 的情境、干預、機制或結果。先逐字記錄關鍵引述，再回到第四章整理命題。</p><div class="flex"><a data-jump href="#step8">查看訪談記錄表</a><a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/shared/glossary.md">中英術語對照表 ↗</a></div></section></main>
+<a class="backtop" href="#top" aria-label="回頂端" hidden>↑</a>
+<footer class="foot"><a href="https://whocare-lab.github.io/animation-lab/toolbox/">← 回工具箱</a><a href="https://vocus.cc/user/@iiStone">作者　石頭哥 ↗</a><a href="#top">回頂端 ↑</a><div class="license">石頭哥 / 元智大學管理學院 DBA　·　<a href="https://github.com/whocare-lab/dba-thesis-template/blob/main/LICENSE">CC BY-NC-ND 4.0 ↗</a>　姓名標示、非商業性、禁止改作。新增網頁導覽，原模板與協定未改。</div></footer>
+</div><dialog aria-label="手動複製"><strong>請選取下方文字，手動複製</strong><textarea readonly aria-label="複製內容"></textarea><form method="dialog"><button class="btn">關閉</button></form></dialog>
+<script>
+const $ = s => document.querySelector(s);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+document.addEventListener('click',async e=>{
+ const btn=e.target.closest('[data-copy]');
+ if(!btn) return;
+ const value=btn.dataset.copy==='csv'?Array.from($('#dataTable').rows,r=>Array.from(r.cells,c=>c.textContent.trim()).join(',')).join('\n'):document.getElementById(btn.dataset.copy).textContent;
+ try {await navigator.clipboard.writeText(value)}
+ catch {
+   const tmp=document.createElement('textarea');
+   tmp.style.cssText='position:fixed;top:0;left:0;opacity:0';tmp.value=value;document.body.append(tmp);tmp.select();
+   let ok=false;try{ok=document.execCommand('copy')}catch{}tmp.remove();btn.focus({preventScroll:true});
+   if(!ok){$('dialog textarea').value=value;$('dialog').showModal();$('dialog textarea').select();return}
+ }
+ btn.dataset.original??=btn.innerHTML;
+ btn.textContent='已複製';btn.classList.add('done');
+ clearTimeout(btn.timer);btn.timer=setTimeout(()=>{btn.innerHTML=btn.dataset.original;btn.classList.remove('done')},2000);
+});
+document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{
+ let t=document.querySelector(a.hash);
+ t.open=true;
+ if(location.hash===a.hash)t.scrollIntoView();
+});
+function reveal(){
+ if(!location.hash)return;
+ let el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+ if(el?.matches('details')){el.open=true;el.scrollIntoView()}
+}
+window.addEventListener('hashchange',reveal);reveal();
+const art=$('.moving');
+if(art){
+ art.addEventListener('pointermove',e=>{
+  if(reduced.matches||e.pointerType!=='mouse')return;
+  const r=art.getBoundingClientRect();
+  art.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*22+'deg');
+  art.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*16+'deg')
+ });
+ art.onpointerleave=()=>{art.style.removeProperty('--rx');art.style.removeProperty('--ry')};
+}
+const topLink=$('.backtop');
+function showTop(){topLink.hidden=window.scrollY<innerHeight}
+showTop();window.addEventListener('scroll',showTop,{passive:true});
+
+
+</script></body></html>
